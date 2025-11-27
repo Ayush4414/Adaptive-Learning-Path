@@ -1,0 +1,30 @@
+[
+  {
+    "module_id": "M1",
+    "topic": "Python Basics",
+    "question": "What will be the output of print(2 + 3 * 4)?",
+    "options": ["20", "14", "24", "12"],
+    "answer": "14"
+  },
+  {
+    "module_id": "M3",
+    "topic": "NumPy & Pandas",
+    "question": "Which library is used for dataframes in Python?",
+    "options": ["NumPy", "Matplotlib", "Pandas", "TensorFlow"],
+    "answer": "Pandas"
+  },
+  {
+    "module_id": "M4",
+    "topic": "SQL Fundamentals",
+    "question": "Which SQL keyword is used to filter rows?",
+    "options": ["WHERE", "ORDER BY", "GROUP BY", "FILTER"],
+    "answer": "WHERE"
+  },
+  {
+    "module_id": "M6",
+    "topic": "Intro to ML Concepts",
+    "question": "Which is a supervised ML algorithm?",
+    "options": ["K-Means", "Random Forest", "DBSCAN", "PCA"],
+    "answer": "Random Forest"
+  }
+]

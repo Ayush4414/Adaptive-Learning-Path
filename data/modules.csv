@@ -1,0 +1,13 @@
+module_id,module_name,track,difficulty,est_hours,prerequisites
+M1,Python Basics,Data,1,10,
+M2,Python Data Structures,Data,2,12,M1
+M3,NumPy & Pandas,Data,2,14,M1
+M4,SQL Fundamentals,Data,1,10,
+M5,Data Visualization with Matplotlib,Data,2,12,M3
+M6,Intro to ML Concepts,Data,2,16,M3
+M7,Supervised ML Algorithms,Data,3,18,M6
+M8,Capstone Data Project,Data,3,20,M7
+M9,Web Basics (HTML/CSS/JS),FullStack,1,10,
+M10,Flask for APIs,FullStack,2,14,M9
+M11,React Basics,FullStack,2,16,M9
+M12,FullStack Mini Project,FullStack,3,20,M10|M11
