@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Adaptive Learning Path</title>
+  <style>
+    body { font-family: Arial; background:#f5f5f5; padding:20px; }
+    .card { background:white; padding:20px; border-radius:10px; margin-bottom:20px; }
+    button { padding:8px 14px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <button onclick="back()">← Back to Dashboard</button>
+  <h2>Adaptive Learning Path Generator</h2>
+
+  <div class="card">
+    <h3>Step 1: Micro-Test</h3>
+    <button onclick="loadTest()">Start Test</button>
+    <div id="testArea"></div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2: Generate Learning Path</h3>
+    <label>Goal Track:</label>
+    <select id="goalTrack">
+      <option value="Data">Data</option>
+      <option value="FullStack">FullStack</option>
+      <option value="AI_ML">AI / ML</option>
+      <option value="DevOps">DevOps</option>
+      <option value="Cloud">Cloud</option>
+    </select><br><br>
+    <button onclick="generatePath()">Generate Path</button>
+    <button onclick="savePath()">Save Path</button>
+    <div id="pathOutput"></div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+    if (!token) window.location.href = "login.html";
+
+    let testQuestions = [];
+    let userAnswers = {};
+    let strongModules = [];
+    let microtestScore = 0;
+    let latestPathResult = null;
+
+    function back() {
+      window.location.href = "dashboard.html";
+    }
+
+    function loadTest() {
+      fetch("http://localhost:5000/api/microtest/questions", {
+        headers: { "Authorization": "Bearer " + token }
+      })
+      .then(res => res.json())
+      .then(data => {
+        testQuestions = data;
+        userAnswers = {};
+        let html = "<form>";
+        data.forEach((q, i) => {
+          html += `<p><b>${i+1}. ${q.question}</b><br>`;
+          q.options.forEach(opt => {
+            html += `<input type='radio' name='q${i}' value='${opt}' onchange='userAnswers[${i}] = "${opt}"'> ${opt}<br>`;
+          });
+          html += "</p>";
+        });
+        html += "</form><button type='button' onclick='submitAnswers()'>Submit Answers</button>";
+        document.getElementById("testArea").innerHTML = html;
+      });
+    }
+
+    function submitAnswers() {
+      fetch("http://localhost:5000/api/microtest/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ answers: userAnswers })
+      })
+      .then(res => res.json())
+      .then(result => {
+        strongModules = result.strong_modules;
+        microtestScore = result.microtest_score;
+        alert("Test submitted! Score: " + microtestScore + "%. Strong modules: " + strongModules.join(", "));
+      });
+    }
+
+    function generatePath() {
+      const track = document.getElementById("goalTrack").value;
+      fetch("http://localhost:5000/api/generate-path", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          goal_track: track,
+          known_modules: strongModules,
+          microtest_score: microtestScore,
+          max_weeks: 6,
+          hours_per_week: 10
+        })
+      })
+      .then(res => res.json())
+      .then(result => {
+        latestPathResult = result;
+        let html = `<p>Suggested difficulty level: ${result.suggested_difficulty_level}</p>`;
+        html += "<h3>Your Personalized Learning Path</h3>";
+        result.plan.forEach(item => {
+          html += `<p><b>Week ${item.week}:</b> ${item.module_name} (Difficulty: ${item.difficulty}, Hours: ${item.est_hours})<br>`;
+          if (item.resources) {
+            html += `<small>Resources: ${item.resources}</small>`;
+          }
+          html += "</p>";
+        });
+        document.getElementById("pathOutput").innerHTML = html;
+      });
+    }
+
+    function savePath() {
+      if (!latestPathResult) {
+        alert("Generate a path first.");
+        return;
+      }
+      const track = document.getElementById("goalTrack").value;
+      fetch("http://localhost:5000/api/paths/save", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          goal_track: track,
+          path_json: JSON.stringify(latestPathResult)
+        })
+      }).then(res => res.json())
+        .then(data => {
+          alert("Path saved!");
+        });
+    }
+  </script>
+</body>
+</html>

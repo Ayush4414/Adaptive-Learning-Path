@@ -1,0 +1,21 @@
+{
+  "1": [
+    {
+      "question": "Which data type is used to store text in Python?",
+      "options": ["int", "str", "float", "bool"],
+      "answer": "str"
+    },
+    {
+      "question": "Which symbol is used for comments in Python?",
+      "options": ["//", "/*", "#", "<!-- -->"],
+      "answer": "#"
+    }
+  ],
+  "2": [
+    {
+      "question": "Which Pandas object is 2D labeled data?",
+      "options": ["Series", "DataFrame", "Panel", "Array"],
+      "answer": "DataFrame"
+    }
+  ]
+}

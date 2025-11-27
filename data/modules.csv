@@ -1,13 +1,23 @@
-module_id,module_name,track,difficulty,est_hours,prerequisites
-M1,Python Basics,Data,1,10,
-M2,Python Data Structures,Data,2,12,M1
-M3,NumPy & Pandas,Data,2,14,M1
-M4,SQL Fundamentals,Data,1,10,
-M5,Data Visualization with Matplotlib,Data,2,12,M3
-M6,Intro to ML Concepts,Data,2,16,M3
-M7,Supervised ML Algorithms,Data,3,18,M6
-M8,Capstone Data Project,Data,3,20,M7
-M9,Web Basics (HTML/CSS/JS),FullStack,1,10,
-M10,Flask for APIs,FullStack,2,14,M9
-M11,React Basics,FullStack,2,16,M9
-M12,FullStack Mini Project,FullStack,3,20,M10|M11
+module_id,module_name,track,difficulty,est_hours,prerequisites,resources
+M1,Python Basics,Data,1,8,,"[\"https://www.w3schools.com/python/\",\"https://youtu.be/_uQrJ0TkZlc\"]"
+M2,Python Data Structures,Data,2,10,M1,"[\"https://realpython.com/python-data-structures/\"]"
+M3,NumPy & Pandas,Data,2,12,M1,"[\"https://numpy.org/doc/\",\"https://pandas.pydata.org/docs/\"]"
+M4,SQL Fundamentals,Data,1,8,,"[\"https://sqlbolt.com\",\"https://mode.com/sql-tutorial\"]"
+M5,Data Visualization with Matplotlib,Data,2,10,M3,"[\"https://matplotlib.org/stable/tutorials/index.html\"]"
+M6,Intro to ML Concepts,Data,2,14,M3,"[\"https://developers.google.com/machine-learning/crash-course\"]"
+M7,Supervised ML Algorithms,Data,3,16,M6,"[\"https://scikit-learn.org/stable/supervised_learning.html\"]"
+M8,Capstone Data Project,Data,3,20,M7,"[\"https://www.kaggle.com/datasets\"]"
+M9,Web Basics (HTML/CSS/JS),FullStack,1,8,,"[\"https://www.freecodecamp.org/learn/\"]"
+M10,Flask for APIs,FullStack,2,10,M9,"[\"https://flask.palletsprojects.com/en/latest/\",\"https://youtu.be/Z1RJmh_OqeA\"]"
+M11,React Basics,FullStack,2,12,M9,"[\"https://reactjs.org/docs/getting-started.html\"]"
+M12,FullStack Mini Project,FullStack,3,18,M10|M11,"[\"https://github.com/topics/full-stack-project\"]"
+M13,Python for ML,AI_ML,2,10,M1,"[\"https://www.python.org/doc/\"]"
+M14,Linear Algebra for ML,AI_ML,2,12,,"[\"https://www.khanacademy.org/math/linear-algebra\"]"
+M15,Deep Learning Basics,AI_ML,3,16,M13|M14,"[\"https://www.deeplearning.ai/resources/\"]"
+M16,Computer Vision Intro,AI_ML,3,16,M13,"[\"https://opencv.org/\",\"https://pyimagesearch.com/\"]"
+M17,DevOps Basics,DevOps,1,8,,"[\"https://roadmap.sh/devops\"]"
+M18,Docker Fundamentals,DevOps,2,10,M17,"[\"https://docs.docker.com/get-started/\"]"
+M19,CI/CD with GitHub Actions,DevOps,3,14,M18,"[\"https://docs.github.com/en/actions\"]"
+M20,Cloud Fundamentals,Cloud,1,8,,"[\"https://aws.amazon.com/training/\"]"
+M21,AWS Compute & Storage,Cloud,2,12,M20,"[\"https://docs.aws.amazon.com/\"]"
+M22,Deploying Apps on Cloud,Cloud,3,14,M21,"[\"https://cloud.google.com/docs\"]"

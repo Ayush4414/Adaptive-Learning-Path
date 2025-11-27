@@ -8,19 +8,21 @@ def load_questions():
 
 def evaluate_answers(user_answers: dict):
     """
-    user_answers = { "question_index": "selected_option" }
-    Returns list of modules the user is strong in.
+    user_answers = { "0": "answerText", "1": "answerText"... }
+    Returns (strong_modules, score_percent)
     """
     questions = load_questions()
+    correct = 0
     strong_modules = []
 
-    for idx, selected_option in user_answers.items():
-        idx = int(idx)
-        if idx < 0 or idx >= len(questions):
-            continue
+    for idx_str, selected_option in user_answers.items():
+        idx = int(idx_str)
+        if 0 <= idx < len(questions):
+            q = questions[idx]
+            if selected_option == q["answer"]:
+                correct += 1
+                strong_modules.append(q["module_id"])
 
-        q = questions[idx]
-        if selected_option == q["answer"]:
-            strong_modules.append(q["module_id"])
-
-    return strong_modules
+    total = len(questions)
+    score_percent = int((correct / total) * 100) if total > 0 else 0
+    return strong_modules, score_percent
